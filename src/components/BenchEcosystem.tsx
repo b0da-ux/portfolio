@@ -74,11 +74,11 @@ export function BenchEcosystem({ lang, onZoomImage }: BenchEcosystemProps) {
           </p>
         </div>
 
-        {/* Mode Switcher */}
+        {/* Mode Switcher — strictly single-line pills */}
         <div
           role="tablist"
           aria-label={lang === 'ar' ? 'طريقة عرض Bench HR' : 'Bench HR view mode'}
-          className="inline-flex self-start rounded-full border p-1"
+          className="inline-flex shrink-0 flex-nowrap self-start rounded-full border p-1"
           style={{
             backgroundColor: 'var(--surface)',
             borderColor: 'var(--line)',
@@ -99,14 +99,14 @@ export function BenchEcosystem({ lang, onZoomImage }: BenchEcosystemProps) {
                 aria-selected={isSelected}
                 type="button"
                 onClick={() => setMode(tab.id)}
-                className="relative flex items-center gap-2 rounded-full px-4 py-2 text-[13.5px] font-semibold transition-colors duration-200"
+                className="relative inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-[13px] font-semibold transition-colors duration-200"
                 style={{
                   backgroundColor: isSelected ? 'var(--accent)' : 'transparent',
                   color: isSelected ? 'var(--accent-ink)' : 'var(--ink-secondary)',
                 }}
               >
-                <Icon size={16} stroke={1.75} />
-                <span>{tab.label}</span>
+                <Icon size={16} stroke={1.75} className="shrink-0" />
+                <span className="whitespace-nowrap">{tab.label}</span>
               </button>
             );
           })}

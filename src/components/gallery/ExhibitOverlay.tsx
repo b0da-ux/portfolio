@@ -592,39 +592,9 @@ export function ExhibitOverlay({
                             <span className="truncate">{activeSlide?.label}</span>
                           </span>
                           {stageSlides.length > 1 && (
-                            <div className="flex shrink-0 items-center gap-2">
-                              <span className="font-mono-data text-[11.5px] text-[var(--ink-muted)]">
-                                {String(stageIdx + 1).padStart(2, '0')} / {String(stageSlides.length).padStart(2, '0')}
-                              </span>
-                              <div className="flex items-center gap-1">
-                                <button
-                                  type="button"
-                                  onClick={goPrevSlide}
-                                  aria-label={lang === 'ar' ? 'الصورة السابقة' : 'Previous slide'}
-                                  className="inline-flex h-7 w-7 items-center justify-center rounded-full border text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--surface-raised)]"
-                                  style={{ borderColor: 'var(--line)' }}
-                                >
-                                  {lang === 'ar' ? (
-                                    <IconChevronRight size={15} stroke={1.75} />
-                                  ) : (
-                                    <IconChevronLeft size={15} stroke={1.75} />
-                                  )}
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={goNextSlide}
-                                  aria-label={lang === 'ar' ? 'الصورة التالية' : 'Next slide'}
-                                  className="inline-flex h-7 w-7 items-center justify-center rounded-full border text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--surface-raised)]"
-                                  style={{ borderColor: 'var(--line)' }}
-                                >
-                                  {lang === 'ar' ? (
-                                    <IconChevronLeft size={15} stroke={1.75} />
-                                  ) : (
-                                    <IconChevronRight size={15} stroke={1.75} />
-                                  )}
-                                </button>
-                              </div>
-                            </div>
+                            <span className="shrink-0 font-mono-data text-[11.5px] text-[var(--ink-muted)]">
+                              {String(stageIdx + 1).padStart(2, '0')} / {String(stageSlides.length).padStart(2, '0')}
+                            </span>
                           )}
                         </div>
 

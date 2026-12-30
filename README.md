@@ -2,7 +2,8 @@
 
 Interactive 60fps bilingual (**English / Arabic RTL**) 3D circular exhibition gallery portfolio for **Abdelrahman Ghanem**, UI/UX Product Designer specializing in Arabic RTL SaaS products, mobile apps, and scalable design systems.
 
-- **Live Exhibition**: [https://b0da-ux.github.io/portfolio/](https://b0da-ux.github.io/portfolio/)
+- **Live Exhibition (Cloudflare Pages)**: [https://b0da.pages.dev](https://b0da.pages.dev)
+- **Mirror (GitHub Pages)**: [https://b0da-ux.github.io/portfolio/](https://b0da-ux.github.io/portfolio/)
 - **Behance**: [behance.net/b0da](https://www.behance.net/b0da)
 - **LinkedIn**: [linkedin.com/in/b0da](https://www.linkedin.com/in/b0da/)
 
