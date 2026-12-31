@@ -13,7 +13,6 @@ export type Media =
   | { kind: 'window'; shot: Shot }
   | { kind: 'plain'; shot: Shot }
   | { kind: 'beforeAfter'; before: Shot; after: Shot }
-  | { kind: 'direction' }
   | { kind: 'phones'; shots: Shot[] }
   | { kind: 'store'; shots: Shot[] }
   | { kind: 'cards'; shots: Shot[] }

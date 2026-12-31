@@ -11,29 +11,29 @@ colors:
   background: "#ffffff"
 typography:
   display:
-    fontFamily: "Readex Pro, system-ui, sans-serif"
+    fontFamily: "Bricolage Grotesque, IBM Plex Sans Arabic, system-ui, sans-serif"
     fontSize: "46px"
-    fontWeight: 550
+    fontWeight: 650
     lineHeight: 1.2
   headline:
-    fontFamily: "Readex Pro, system-ui, sans-serif"
+    fontFamily: "Bricolage Grotesque, IBM Plex Sans Arabic, system-ui, sans-serif"
     fontSize: "36px"
-    fontWeight: 550
+    fontWeight: 650
     lineHeight: 1.2
   title:
-    fontFamily: "Readex Pro, system-ui, sans-serif"
+    fontFamily: "Bricolage Grotesque, IBM Plex Sans Arabic, system-ui, sans-serif"
     fontSize: "24px"
-    fontWeight: 550
+    fontWeight: 650
     lineHeight: 1.2
   body:
-    fontFamily: "Readex Pro, system-ui, sans-serif"
+    fontFamily: "Bricolage Grotesque, IBM Plex Sans Arabic, system-ui, sans-serif"
     fontSize: "17px"
-    fontWeight: 350
+    fontWeight: 400
     lineHeight: 1.65
   small:
-    fontFamily: "Readex Pro, system-ui, sans-serif"
+    fontFamily: "Bricolage Grotesque, IBM Plex Sans Arabic, system-ui, sans-serif"
     fontSize: "15px"
-    fontWeight: 350
+    fontWeight: 400
     lineHeight: 1.65
 rounded:
   control: "10px"
@@ -71,14 +71,14 @@ Tokens live in `src/index.css` under `@theme`. Change them there and in this fil
 ## Colors
 
 - **Ink** for text and the contact section. **Muted** for supporting text on white only.
-- **Accent** marks things you can act on: main button, focus ring, the comparison control. Never decoration.
+- **Accent** marks things you can act on: main button, focus ring. The one exception is the thread that runs down the home page.
 - **Slabs** belong to projects: soft tints for light interfaces, deep tones for dark ones. A dark slab needs `onDark: true` so captions turn white.
 
 Light theme only. The project screens are mostly light and were composed for it.
 
 ## Typography
 
-One family, **Readex Pro**, because it covers Arabic and Latin in the same drawing. It is also the typeface of the Bench design system. Self-hosted as a variable font (160 to 700).
+**Bricolage Grotesque** for Latin letters and digits, **IBM Plex Sans Arabic** for Arabic. The browser picks by letter, so mixed lines need no extra markup. Both are open source (OFL) and self-hosted.
 
 Hierarchy comes from size and weight. Arabic gets more line height (1.85 for body, 1.45 for headings) and never gets letter-spacing. Body text stays under about 68 characters per line.
 
@@ -87,7 +87,7 @@ Hierarchy comes from size and weight. Arabic gets more line height (1.85 for bod
 - Content width 1240px. Gutters 16px on phones, 32px above.
 - Project cards use uneven pairs (7 and 5 columns) so the more detailed screen gets more room. The first consumer project spans the full row.
 - Case studies: facts beside the introduction, then sections with the heading on one side and text on the other, then the image at full width.
-- Use logical properties (`ps-`, `me-`, `start-`). Never `left` or `right`, except inside the comparison, which is always left to right.
+- Use logical properties (`ps-`, `me-`, `start-`). Never `left` or `right`, except inside product screens such as the hero stage, which are always left to right.
 
 ## Elevation & Depth
 
@@ -99,7 +99,8 @@ Slabs 20px, product windows 12px, controls 10px. Phone screens get a thin dark f
 
 ## Components
 
-- **Comparison** (`DirectionCompare`): one screen in English and Arabic, with a segmented control and a draggable divider. The signature of the site. Used on the home page and in the Bench redesign case.
+- **Hero stage** (`HeroStage`): one web screen and two phone screens from real projects, each a link to its case. It must be understood without a caption or an interaction.
+- **Thread** (`Thread`): one line drawn on scroll from the first screens to the contact section. It keeps to the margins and the gaps between sections, and turns warm beside the consumer apps. The signature of the site.
 - **Project card**: the whole card is one link. On hover the screen lifts (phones spread apart) and the title is underlined.
 - **Stage by audience**: business screens stand straight, consumer phones tilt a little. This is the visual half of the tone rule.
 - **Rail**: a row of phones that scrolls sideways on small screens and can be focused with the keyboard.
@@ -110,7 +111,7 @@ Slabs 20px, product windows 12px, controls 10px. Phone screens get a thin dark f
 Do:
 
 - Show the interface large enough to read.
-- Put before and after together when both exist.
+- Put before and after together when both exist, and label them. Only compare two versions of the same screen.
 - Keep one primary button per view.
 
 Don't:

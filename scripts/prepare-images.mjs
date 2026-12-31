@@ -15,7 +15,6 @@ const fz = 'behance/fitzone/';
 // [source, output, [left, top, width, height] | null, max width]
 const jobs = [
   [sr + 'slide-05.webp', 'bench-redesign/home-en', [111, 226, 1176, 712]],
-  [sr + 'slide-08.webp', 'bench-redesign/home-ar', [105, 200, 1188, 719]],
   [sr + 'slide-03.webp', 'bench-redesign/documents-after', [112, 252, 1176, 842]],
   [sr + 'slide-06.webp', 'bench-redesign/documents-before', [106, 172, 1188, 851]],
   [sr + 'slide-04.webp', 'bench-redesign/attendance-after', [112, 184, 1176, 706]],
@@ -74,7 +73,7 @@ await Promise.all([1, 2, 3, 4].map((n) => copyFile(`${SRC}evo/car-${n}.svg`, `${
 
 // Share images (1200x630) for LinkedIn, WhatsApp and similar previews: the project's own screens on its colour.
 const share = {
-  home: ['#e6ecfb', [['bench-redesign/home-en', 1000, 100, 70]]],
+  home: ['#e6ecfb', [['bench-redesign/home-en', 980, 60, 60], ['rafiqi/home', 210, 690, 200], ['evo/screen-2', 210, 930, 130]]],
   'bench-redesign': ['#cfe6df', [['bench-redesign/documents-after', 1000, 100, 70]]],
   'bench-app': ['#0b4a3e', [['bench-app/screen-5', 310, 110, 60], ['bench-app/screen-1', 310, 445, 24], ['bench-app/screen-7', 310, 780, 60]]],
   'employee-sentiments': ['#dcd9f7', [['employee-sentiments/summary', 1000, 100, 70]]],

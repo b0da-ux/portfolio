@@ -27,8 +27,8 @@ export const PROJECTS: Project[] = [
       'لغة بصرية واحدة للمستندات والحضور والشاشة الرئيسية في منصة موارد بشرية تستخدمها أكثر من 100 شركة سعودية.',
     ),
     intro: b(
-      'Bench HR had grown module by module, and it showed. I redesigned three of its busiest areas, moving the product from v0.0.1 to v0.0.2 in Arabic and English.',
-      'كبرت منصة Bench HR وحدةً بعد أخرى، وظهر ذلك في واجهتها. أعدت تصميم ثلاث من أكثر مناطقها استخدامًا، ونقلت المنتج من v0.0.1 إلى v0.0.2 بالعربية والإنجليزية.',
+      'Bench HR had grown module by module, and it showed. I redesigned three of its busiest areas, moving the product from v0.0.1 to v0.0.2.',
+      'كبرت منصة Bench HR وحدةً بعد أخرى، وظهر ذلك في واجهتها. أعدت تصميم ثلاث من أكثر مناطقها استخدامًا، ونقلت المنتج من v0.0.1 إلى v0.0.2.',
     ),
     role: DESIGNER,
     platform: b('Web platform', 'منصة ويب'),
@@ -90,14 +90,17 @@ export const PROJECTS: Project[] = [
         },
       },
       {
-        heading: b('Home: the same priorities in both directions', 'الرئيسية: الأولويات نفسها في الاتجاهين'),
+        heading: b('Home: what needs you today', 'الرئيسية: ما يحتاج إليك اليوم'),
         body: [
           b(
-            'Inbox, clock-in, workload check-in, recognition and news share one grid. The Arabic screen is laid out for right-to-left reading, not flipped at the end.',
-            'صندوق الوارد وتسجيل الحضور ومؤشر السعادة والتقدير والأخبار في شبكة واحدة. الشاشة العربية مرتبة للقراءة من اليمين إلى اليسار، وليست انعكاسًا أُضيف في النهاية.',
+            'Inbox, clock-in, workload check-in, recognition and news share one grid. Pending requests carry their count, so the first look answers what is waiting.',
+            'صندوق الوارد وتسجيل الحضور ومؤشر السعادة والتقدير والأخبار في شبكة واحدة. ويظهر عدد الطلبات المعلقة بجانب كل نوع، فتعرف من أول نظرة ما ينتظرك.',
           ),
         ],
-        media: { kind: 'direction' },
+        media: {
+          kind: 'window',
+          shot: shot('bench-redesign/home-en', 1176, 712, b('New Bench HR home screen with inbox counts and clock-in', 'الشاشة الرئيسية الجديدة لـ Bench HR بأعداد الوارد وتسجيل الحضور')),
+        },
       },
     ],
     behance: 'https://www.behance.net/gallery/254568549/System-Redesign-UXUI-Case-Study',

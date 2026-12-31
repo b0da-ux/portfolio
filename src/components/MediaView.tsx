@@ -2,7 +2,6 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import { useSite } from '../App';
 import { COPY } from '../content/site';
 import type { Media, Project, Shot } from '../content/types';
-import { DirectionCompare } from './DirectionCompare';
 import CountUp from './reactbits/CountUp';
 import TiltedCard from './reactbits/TiltedCard';
 
@@ -40,9 +39,6 @@ export function MediaView({ media, project, eager }: { media: Media; project: Pr
   const style: CSSProperties = { background: project.slab, ...(eager ? stageName(project) : null) };
 
   switch (media.kind) {
-    case 'direction':
-      return <DirectionCompare />;
-
     case 'window':
     case 'plain':
       return (

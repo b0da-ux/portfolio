@@ -1,8 +1,9 @@
 import { Fragment, type CSSProperties } from 'react';
 import { useSite } from '../App';
-import { DirectionCompare } from '../components/DirectionCompare';
+import { HeroStage } from '../components/HeroStage';
 import { CvLink } from '../components/Layout';
 import { CardMedia } from '../components/MediaView';
+import { Thread } from '../components/Thread';
 import { PROJECTS } from '../content/projects';
 import { COPY, EDUCATION, EXPERIENCE, SKILLS } from '../content/site';
 import type { Bi, Project } from '../content/types';
@@ -26,7 +27,7 @@ function ProjectCard({ project, className = '', wide = false }: { project: Proje
 function WorkGroup({ title, body, projects, spans }: { title: Bi; body: Bi; projects: Project[]; spans: string[] }) {
   const { t } = useSite();
   return (
-    <section>
+    <section data-thread="section">
       <h2 className="text-3xl sm:text-4xl">{t(title)}</h2>
       <p className="mt-3 max-w-[62ch] text-muted">{t(body)}</p>
       <div className="mt-9 grid grid-cols-1 gap-x-7 gap-y-14 md:grid-cols-12">
@@ -42,7 +43,8 @@ export function Home() {
   const { t } = useSite();
   const { hero, work, experience } = COPY;
   return (
-    <>
+    <div className="relative isolate">
+      <Thread />
       <section className="wrap grid grid-cols-1 items-center gap-x-12 gap-y-9 pt-8 lg:grid-cols-[5fr_7fr] lg:pt-16">
         <div>
           <h1 className="text-[29px] sm:text-[44px] lg:text-[46px]">
@@ -58,7 +60,7 @@ export function Home() {
             <CvLink className="btn-quiet max-sm:hidden" />
           </div>
         </div>
-        <DirectionCompare eager />
+        <HeroStage />
       </section>
 
       <div id="work" className="wrap mt-20 grid grid-cols-1 gap-24 sm:mt-28 sm:gap-32">
@@ -76,7 +78,8 @@ export function Home() {
         />
       </div>
 
-      <section id="experience" className="wrap mt-24 sm:mt-32">
+      <section id="experience" className="wrap mt-24 pb-24 sm:mt-32 sm:pb-32">
+        <div data-thread="section">
         <h2 className="text-3xl sm:text-4xl">{t(experience.title)}</h2>
         <ol className="mt-9 border-t border-line">
           {EXPERIENCE.map((job) => (
@@ -121,7 +124,8 @@ export function Home() {
             </dl>
           </div>
         </div>
+      </div>
       </section>
-    </>
+    </div>
   );
 }

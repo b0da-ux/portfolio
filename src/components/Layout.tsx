@@ -56,7 +56,7 @@ function Contact() {
 
   const social = 'inline-flex min-h-11 items-center gap-2 link';
   return (
-    <footer id="contact" className="mt-24 bg-ink text-white sm:mt-32" data-dark>
+    <footer id="contact" className="relative bg-ink text-white" data-dark>
       <div className="wrap grid items-end gap-10 pt-16 md:grid-cols-[1fr_minmax(0,320px)] md:pt-20">
         <div className="pb-4 md:pb-20">
           <h2 className="text-3xl sm:text-4xl">{t(copy.title)}</h2>

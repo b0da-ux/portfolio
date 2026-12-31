@@ -68,7 +68,7 @@ export function CasePage({ project }: { project: Project }) {
         </div>
       </article>
 
-      <nav aria-label={t(copy.next)} className="wrap mt-24 sm:mt-32">
+      <nav aria-label={t(copy.next)} className="wrap my-24 sm:my-32">
         <a href={link({ project: next })} className="card grid items-center gap-x-10 gap-y-5 border-t border-line pt-10 md:grid-cols-[1fr_1fr]">
           <div>
             <p className="flex items-center gap-2 text-muted">

@@ -33,24 +33,11 @@ export const COPY = {
       en: 'I’m Abdelrahman, a UI/UX designer in Cairo. Since March 2025 I’ve designed Bench HR, an HR and payroll platform used by 100+ companies in Saudi Arabia.',
       ar: 'أنا عبدالرحمن، مصمم UI/UX من القاهرة. أصمّم منذ مارس 2025 منصة Bench HR للموارد البشرية والرواتب، وتستخدمها أكثر من 100 شركة في السعودية.',
     },
-    seeWork: { en: 'See the work', ar: 'شاهد الأعمال' },
-  },
-  direction: {
-    label: { en: 'Screen language', ar: 'لغة الشاشة' },
-    both: { en: 'Both', ar: 'معًا' },
-    slider: { en: 'Drag to compare the English and Arabic screens', ar: 'اسحب للمقارنة بين الشاشة الإنجليزية والعربية' },
     caption: {
-      en: 'The Bench HR home screen, designed for both reading directions.',
-      ar: 'الشاشة الرئيسية في Bench HR، مصممة لاتجاهي القراءة.',
+      en: 'Bench HR on the web, Rafiqi and EVO on mobile.',
+      ar: 'Bench HR على الويب، ورفيقي وEVO على الموبايل.',
     },
-    altEn: {
-      en: 'Bench HR home screen in English, with navigation on the left',
-      ar: 'الشاشة الرئيسية لـ Bench HR بالإنجليزية والقائمة على اليسار',
-    },
-    altAr: {
-      en: 'Bench HR home screen in Arabic, with navigation on the right',
-      ar: 'الشاشة الرئيسية لـ Bench HR بالعربية والقائمة على اليمين',
-    },
+    seeWork: { en: 'See the work', ar: 'شاهد الأعمال' },
   },
   work: {
     b2bTitle: { en: 'Business software', ar: 'برامج الأعمال' },
