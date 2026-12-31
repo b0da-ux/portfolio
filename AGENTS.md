@@ -6,14 +6,14 @@ Read `PRODUCT.md` (facts, audience, tone) and `DESIGN.md` (visual system) before
 
 ## Who is in charge
 
-There is one orchestrator. Never load several design skills side by side.
+**`impeccable` is the orchestrator. `taste-skill`, `taste-copywriting` and `react-bits` work for it.** They never start on their own, call each other or overrule it. Never load several design skills side by side, and do not add others.
 
 | Order | Skill | Role | When it runs |
 |---|---|---|---|
-| 1 | `impeccable` | **Orchestrator.** Plans, delegates, reviews and signs off | Every UI or UX request starts here |
-| 2 | `taste-skill` | Art direction | Only when impeccable needs a direction for a **new** page or section |
-| 2 | `taste-copywriting` | Wording | Only when copy is added or rewritten |
-| 3 | `react-bits` | Source of motion components | Only after impeccable names one interaction that needs motion |
+| **Leads** | `impeccable` | **Orchestrator.** Plans, delegates, reviews and signs off | Every UI or UX request starts here |
+| Specialist | `taste-skill` | Art direction | Only when impeccable needs a direction for a **new** page or section |
+| Specialist | `taste-copywriting` | Wording | Only when copy is added or rewritten |
+| Specialist | `react-bits` | Source of motion components | Only after impeccable names one interaction that needs motion |
 
 If a skill folder is missing from `.agents/skills/`, run `npm run skills`.
 
@@ -51,6 +51,7 @@ npm run build     # type-check, bundle, and pre-render every page to HTML
 npm run preview   # serve the built site
 npm run images    # rebuild public/work/ from source-assets/
 npm run skills    # install the pinned design skills
+npm run deploy    # build and publish the main site; only when the user asks
 ```
 
 ## Where things are
@@ -61,7 +62,7 @@ npm run skills    # install the pinned design skills
 - `src/components/`: shared parts. `reactbits/` holds copied React Bits components.
 - `source-assets/`: original slides, not deployed. `scripts/prepare-images.mjs` crops them.
 
-Pushing to `main` deploys to GitHub Pages. Work on a branch and open a pull request.
+The main site is https://b0da.pages.dev/ on Cloudflare Pages. It is published with `npm run deploy`, from an up-to-date `main`; the steps are in `README.md`. Pushing to `main` updates only the copy on GitHub Pages. Work on a branch and open a pull request.
 
 ## Before you say it is done
 
