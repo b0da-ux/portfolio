@@ -71,7 +71,7 @@ Tokens live in `src/index.css` under `@theme`. Change them there and in this fil
 ## Colors
 
 - **Ink** for text and the contact section. **Muted** for supporting text on white only.
-- **Accent** marks things you can act on: main button, focus ring. The one exception is the thread that runs down the home page.
+- **Accent** marks things you can act on: main button, focus ring. Never decoration.
 - **Slabs** belong to projects: soft tints for light interfaces, deep tones for dark ones. A dark slab needs `onDark: true` so captions turn white.
 
 Light theme only. The project screens are mostly light and were composed for it.
@@ -100,7 +100,8 @@ Slabs 20px, product windows 12px, controls 10px. Phone screens get a thin dark f
 ## Components
 
 - **Hero stage** (`HeroStage`): one web screen and two phone screens from real projects, each a link to its case. It must be understood without a caption or an interaction.
-- **Thread** (`Thread`): one line drawn on scroll from the first screens to the contact section. It keeps to the margins and the gaps between sections, and turns warm beside the consumer apps. The signature of the site.
+- **Sheets** (`Sheet`): each home page section is a full-width sheet that rises over the one before it and widens to full width, while the one below steps back and dims. Tones: `tint` (hero), `plain` (business work, experience), `play` (consumer apps, dark violet). The signature of the site.
+- **Floating bar** (`Header`): photo and name, section links with a marker on the current section, language, CV. On a phone the section links sit in their own bar at the bottom.
 - **Project card**: the whole card is one link. On hover the screen lifts (phones spread apart) and the title is underlined.
 - **Stage by audience**: business screens stand straight, consumer phones tilt a little. This is the visual half of the tone rule.
 - **Rail**: a row of phones that scrolls sideways on small screens and can be focused with the keyboard.

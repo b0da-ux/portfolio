@@ -21,7 +21,7 @@ export function CasePage({ project }: { project: Project }) {
 
   return (
     <>
-      <article className="wrap pt-5 sm:pt-8">
+      <article className="wrap pt-24 sm:pt-28">
         <a href={link({ hash: 'work' })} className="link inline-flex min-h-11 items-center gap-2 text-[15px]">
           <Back size={18} aria-hidden="true" />
           {t(copy.all)}

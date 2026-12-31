@@ -3,7 +3,7 @@ import { useSite } from '../App';
 import { HeroStage } from '../components/HeroStage';
 import { CvLink } from '../components/Layout';
 import { CardMedia } from '../components/MediaView';
-import { Thread } from '../components/Thread';
+import { Sheet } from '../components/Sheet';
 import { PROJECTS } from '../content/projects';
 import { COPY, EDUCATION, EXPERIENCE, SKILLS } from '../content/site';
 import type { Bi, Project } from '../content/types';
@@ -27,7 +27,7 @@ function ProjectCard({ project, className = '', wide = false }: { project: Proje
 function WorkGroup({ title, body, projects, spans }: { title: Bi; body: Bi; projects: Project[]; spans: string[] }) {
   const { t } = useSite();
   return (
-    <section data-thread="section">
+    <div className="wrap py-20 sm:py-28">
       <h2 className="text-3xl sm:text-4xl">{t(title)}</h2>
       <p className="mt-3 max-w-[62ch] text-muted">{t(body)}</p>
       <div className="mt-9 grid grid-cols-1 gap-x-7 gap-y-14 md:grid-cols-12">
@@ -35,7 +35,7 @@ function WorkGroup({ title, body, projects, spans }: { title: Bi; body: Bi; proj
           <ProjectCard key={project.slug} project={project} className={spans[i] ?? 'md:col-span-6'} wide={spans[i] === 'md:col-span-12'} />
         ))}
       </div>
-    </section>
+    </div>
   );
 }
 
@@ -43,9 +43,9 @@ export function Home() {
   const { t } = useSite();
   const { hero, work, experience } = COPY;
   return (
-    <div className="relative isolate">
-      <Thread />
-      <section className="wrap grid grid-cols-1 items-center gap-x-12 gap-y-9 pt-8 lg:grid-cols-[5fr_7fr] lg:pt-16">
+    <div className="sheets">
+      <Sheet tone="tint">
+        <div className="wrap grid grid-cols-1 items-center gap-x-12 gap-y-9 pt-26 pb-16 sm:pt-32 lg:min-h-[min(100svh-88px,860px)] lg:grid-cols-[5fr_7fr] lg:pt-28 lg:pb-16">
         <div>
           <h1 className="text-[29px] sm:text-[44px] lg:text-[46px]">
             {t(hero.title).split(' ').map((word, i) => (
@@ -61,25 +61,29 @@ export function Home() {
           </div>
         </div>
         <HeroStage />
-      </section>
+        </div>
+      </Sheet>
 
-      <div id="work" className="wrap mt-20 grid grid-cols-1 gap-24 sm:mt-28 sm:gap-32">
+      <Sheet id="work" tone="plain">
         <WorkGroup
           title={work.b2bTitle}
           body={work.b2bBody}
           projects={PROJECTS.filter((p) => p.audience === 'b2b')}
           spans={['md:col-span-7', 'md:col-span-5', 'md:col-span-7', 'md:col-span-5']}
         />
+      </Sheet>
+
+      <Sheet tone="play">
         <WorkGroup
           title={work.b2cTitle}
           body={work.b2cBody}
           projects={PROJECTS.filter((p) => p.audience === 'b2c')}
           spans={['md:col-span-12', 'md:col-span-6', 'md:col-span-6']}
         />
-      </div>
+      </Sheet>
 
-      <section id="experience" className="wrap mt-24 pb-24 sm:mt-32 sm:pb-32">
-        <div data-thread="section">
+      <Sheet id="experience" tone="plain">
+        <div className="wrap py-20 sm:py-28">
         <h2 className="text-3xl sm:text-4xl">{t(experience.title)}</h2>
         <ol className="mt-9 border-t border-line">
           {EXPERIENCE.map((job) => (
@@ -125,7 +129,7 @@ export function Home() {
           </div>
         </div>
       </div>
-      </section>
+      </Sheet>
     </div>
   );
 }

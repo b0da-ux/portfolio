@@ -16,11 +16,12 @@ All of it lives in the Motion part of `src/index.css`.
 |---|---|
 | Arrival | The headline lands word by word while the hero screens settle in |
 | Opening a project | Its card grows into the top image of its page (browser view transitions) |
-| Whole page | One line (`Thread`) is drawn from the hero to the contact section as you scroll |
+| Whole page | Home sections are sheets (`Sheet`): each one rises over the last, native scrolling only |
+| Navigation | The marker slides to the section in view |
 | Scrolling | Screens assemble on their coloured stage: windows straighten up, phones fan out, survey bars fill, EVO cars drive in |
 | Pointer | Phones spread, screens lift, recognition cards tilt with a glare |
 
-Extend this set before inventing a new effect. The line stays the signature: do not add a second page-long effect.
+Extend this set before inventing a new effect. The sheets stay the signature: do not add a second page-long effect.
 
 ## Decide first (impeccable)
 

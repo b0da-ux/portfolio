@@ -16,14 +16,14 @@ export function HeroStage() {
     <figure>
       <div dir="ltr" className="hero-stage">
         {screens.map(({ project, src, width, height, place, frame }) => (
-          <div key={src} className={place} data-thread={place === 'hero-window' ? 'start' : undefined}>
+          <div key={src} className={place}>
             <a href={link({ project })} aria-label={t(project.title)} className="hero-screen block">
               <img src={asset(src)} width={width} height={height} alt="" className={`${frame} block h-auto w-full`} />
             </a>
           </div>
         ))}
       </div>
-      <figcaption className="mt-5 text-[15px] max-sm:max-w-[72%] text-muted">{t(COPY.hero.caption)}</figcaption>
+      <figcaption className="mt-5 text-[15px] text-muted">{t(COPY.hero.caption)}</figcaption>
     </figure>
   );
 }

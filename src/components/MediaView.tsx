@@ -14,7 +14,8 @@ function Img({ shot, className = '', eager = false }: { shot: Shot; className?: 
       height={shot.height}
       alt={t(shot.alt)}
       loading={eager ? 'eager' : 'lazy'}
-      decoding="async"
+      // Not "async": while a scroll effect runs, browsers can leave such images blank for over a second.
+      decoding="sync"
       className={`block h-auto ${className}`}
     />
   );
@@ -117,8 +118,8 @@ export function MediaView({ media, project, eager }: { media: Media; project: Pr
                   <strong className="text-2xl font-semibold tabular-nums"><Percent value={value} /></strong>
                   <span>{t(label)}</span>
                 </p>
-                <div className="mt-2 h-2.5 rounded-full bg-white/15" aria-hidden="true">
-                  <div className="bar h-full rounded-full bg-[#a99bff]" style={{ width: `${value}%` }} />
+                <div className="mt-2 h-2.5 rounded-full bg-white/25" aria-hidden="true">
+                  <div className="bar h-full rounded-full bg-white" style={{ width: `${value}%` }} />
                 </div>
               </li>
             ))}

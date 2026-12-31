@@ -333,7 +333,7 @@ export const PROJECTS: Project[] = [
     platform: b('Mobile app, Arabic, dark', 'تطبيق موبايل، عربي، داكن'),
     timeline: b('3 weeks, 2026', '3 أسابيع، 2026'),
     tools: 'Figma',
-    slab: '#211a45',
+    slab: '#5a3ee6',
     onDark: true,
     lead: {
       kind: 'phones',

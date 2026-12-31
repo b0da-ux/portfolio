@@ -49,6 +49,7 @@ const jobs = [
   ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => [`bench/screen-${n}.png`, `bench-app/screen-${n}`, null]),
   ...[1, 2, 3].map((n) => [`evo/screen-${n}.png`, `evo/screen-${n}`, null]),
   ['profile/abdelrahman-portrait.jpg', 'portrait', [620, 380, 760, 950], 640],
+  ['profile/abdelrahman-portrait.jpg', 'avatar', [762, 481, 344, 344], 96],
 ];
 
 await Promise.all(
@@ -78,7 +79,7 @@ const share = {
   'bench-app': ['#0b4a3e', [['bench-app/screen-5', 310, 110, 60], ['bench-app/screen-1', 310, 445, 24], ['bench-app/screen-7', 310, 780, 60]]],
   'employee-sentiments': ['#dcd9f7', [['employee-sentiments/summary', 1000, 100, 70]]],
   'recognition-cards': ['#cfe3f1', [['recognition-cards/filled-en', 350, 220, 65], ['recognition-cards/filled-ar', 350, 630, 65]]],
-  fitzone: ['#211a45', [['fitzone/booking', 280, 130, 90], ['fitzone/home', 280, 460, 50], ['fitzone/stats', 280, 790, 90]]],
+  fitzone: ['#5a3ee6', [['fitzone/booking', 280, 130, 90], ['fitzone/home', 280, 460, 50], ['fitzone/stats', 280, 790, 90]]],
   rafiqi: ['#f3d9b8', [['rafiqi/wird', 280, 130, 90], ['rafiqi/home', 280, 460, 50], ['rafiqi/kids', 280, 790, 90]]],
   evo: ['#bfd3fb', [['evo/screen-1', 280, 130, 90], ['evo/screen-2', 280, 460, 50], ['evo/screen-3', 280, 790, 90]]],
 };

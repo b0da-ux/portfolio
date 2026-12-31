@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { IconBrandBehance, IconBrandLinkedin, IconBrandWhatsapp, IconDownload } from './icons';
 import { useSite } from '../App';
 import { COPY, PROFILE } from '../content/site';
+import { Header } from './Header';
 
 export function CvLink({ className = '', iconClass, children }: { className?: string; iconClass?: string; children?: ReactNode }) {
   const { t, asset } = useSite();
@@ -10,33 +11,6 @@ export function CvLink({ className = '', iconClass, children }: { className?: st
       <IconDownload size={20} aria-hidden="true" className={iconClass} />
       {children ?? t(COPY.nav.cv)}
     </a>
-  );
-}
-
-function Header() {
-  const { t, lang, link, route } = useSite();
-  const other = lang === 'en' ? 'ar' : 'en';
-  const item = 'inline-flex min-h-11 items-center hover:text-accent';
-  return (
-    <header className="site-header z-30 border-b border-line bg-white md:sticky md:top-0">
-      <div className="wrap flex flex-wrap items-center gap-x-4 max-[22.5rem]:gap-x-1.5 sm:gap-x-6 md:h-18 md:flex-nowrap">
-        <a href={link()} className="me-auto inline-flex min-h-14 items-center font-semibold max-sm:text-base max-[22.5rem]:text-sm sm:text-lg">
-          {t(PROFILE.name)}
-        </a>
-        <nav aria-label={t(COPY.nav.label)} className="order-last flex w-full gap-6 md:order-none md:w-auto">
-          <a href={link({ hash: 'work' })} className={item}>{t(COPY.nav.work)}</a>
-          <a href={link({ hash: 'experience' })} className={item}>{t(COPY.nav.experience)}</a>
-          <a href="#contact" className={item}>{t(COPY.nav.contact)}</a>
-        </nav>
-        <a href={link({ project: route.project, lang: other })} lang={other} hrefLang={other} className={item}>
-          {t(COPY.nav.switchTo)}
-        </a>
-        <CvLink iconClass="max-sm:hidden" className="btn-primary !min-h-11 !px-3 sm:!px-4">
-          <span className="sm:hidden" aria-hidden="true">{t(COPY.nav.cvShort)}</span>
-          <span className="max-sm:sr-only">{t(COPY.nav.cv)}</span>
-        </CvLink>
-      </div>
-    </header>
   );
 }
 
