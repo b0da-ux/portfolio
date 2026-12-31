@@ -92,6 +92,7 @@ export const COPY = {
     next: { en: 'Next project', ar: 'المشروع التالي' },
     all: { en: 'All work', ar: 'كل الأعمال' },
     behance: { en: 'Full case study on Behance', ar: 'دراسة الحالة كاملة على Behance' },
+    price: { en: 'SAR', ar: 'ريال' },
     scroll: { en: 'Screens, scroll sideways', ar: 'الشاشات، مرّر أفقيًا' },
   },
 } as const;

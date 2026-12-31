@@ -537,6 +537,15 @@ export const PROJECTS: Project[] = [
             'وعندما يتحرك الكابتن، يساعدك رقم اللوحة ورمز من أربعة أرقام على ركوب السيارة الصحيحة.',
           ),
         ],
+        media: {
+          kind: 'rides',
+          items: [
+            { src: 'work/evo/car-1.svg', name: b('Economy', 'توفير'), price: 85 },
+            { src: 'work/evo/car-2.svg', name: b('Normal', 'عادي'), price: 110 },
+            { src: 'work/evo/car-3.svg', name: b('Family', 'عائلية'), price: 140 },
+            { src: 'work/evo/car-4.svg', name: b('Premium', 'مميز'), price: 175 },
+          ],
+        },
       },
     ],
   },

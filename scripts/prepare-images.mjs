@@ -1,7 +1,7 @@
 // Crops clean UI out of the original Behance slides and writes web-sized WebP files.
 // Run after changing anything in source-assets/:  npm run images
 import sharp from 'sharp';
-import { mkdir } from 'node:fs/promises';
+import { copyFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
 
 const SRC = 'source-assets/';
@@ -68,6 +68,9 @@ await Promise.all(
     console.log(`${out}  ${info.width}x${info.height}  ${Math.round(info.size / 1024)}KB`);
   }),
 );
+
+// The EVO cars are vector drawings, so they are copied as they are.
+await Promise.all([1, 2, 3, 4].map((n) => copyFile(`${SRC}evo/car-${n}.svg`, `${OUT}evo/car-${n}.svg`)));
 
 // Share images (1200x630) for LinkedIn, WhatsApp and similar previews: the project's own screens on its colour.
 const share = {

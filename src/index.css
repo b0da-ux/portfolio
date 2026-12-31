@@ -122,20 +122,11 @@
   }
 
   /* Project cards: the picture answers the pointer, the text stays put. */
-  .card-media {
-    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
   .card:hover .card-title {
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 0.2em;
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .card:hover .card-media {
-      transform: translateY(-8px);
-    }
-  }
-
   .rail {
     scrollbar-width: thin;
     scroll-snap-type: x proximity;
@@ -151,11 +142,7 @@
   .compare-handle {
     left: calc(var(--split) * 1%);
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .compare:not([data-dragging]) :is(.compare-ar, .compare-handle) {
-      transition: clip-path 450ms cubic-bezier(0.22, 1, 0.36, 1), left 450ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-  }
+
   .compare input:focus-visible {
     outline: none;
   }
@@ -163,6 +150,137 @@
     outline: 3px solid var(--color-accent);
     outline-offset: 3px;
   }
+}
+
+/* ---------------------------------------------------------------- Motion --
+   Rules: .agents/rules/motion.md. Everything below is off for reduced motion,
+   and every element rests in its final, visible state if an effect is missing. */
+@property --split {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 50;
+}
+
+.fan-tilt.fan-left { rotate: -6deg; }
+.fan-tilt.fan-right { rotate: 6deg; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* 1. Arrival: the headline lands word by word, the divider sweeps across both screens. */
+  .word {
+    display: inline-block;
+    animation: word-in 650ms var(--ease) both;
+    animation-delay: calc(var(--i) * 50ms);
+  }
+  .compare:not([data-dragging], [data-intro]) {
+    transition: --split 450ms var(--ease);
+  }
+  .compare[data-intro] {
+    animation: sweep 2400ms 350ms both;
+  }
+
+  /* 2. Between pages: a project's card grows into the top of its page.
+        Switched on in index.html, because the browser decides before this file has loaded. */
+  .site-header {
+    view-transition-name: header;
+  }
+  .stage {
+    view-transition-class: stage;
+  }
+  ::view-transition-group(.stage) {
+    animation-duration: 480ms;
+    animation-timing-function: var(--ease);
+    overflow: clip;
+    border-radius: var(--radius-slab);
+  }
+  ::view-transition-old(.stage),
+  ::view-transition-new(.stage) {
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  /* 3. Case study opening image. */
+  .stage-lead :is(.rise, .lift) {
+    animation: rise 700ms var(--ease) both;
+  }
+  .stage-lead .rise:nth-child(2) { animation-delay: 80ms; }
+  .stage-lead .rise:nth-child(3) { animation-delay: 160ms; }
+
+  /* 4. Scrolling: screens assemble as their stage enters. Browsers without
+        scroll timelines simply show them in place. */
+  @supports (animation-timeline: view()) {
+    .stage-scroll {
+      view-timeline: --stage block;
+    }
+    .stage-scroll :is(.rise, .lift, .fan-left, .fan-middle, .fan-right, .drive, .bar) {
+      animation: rise ease-out both;
+      animation-timeline: --stage;
+      animation-range: entry 0% cover 42%;
+    }
+    .stage-scroll .lift { animation-name: lift; }
+    .stage-scroll .fan-left { animation-name: fan-left; }
+    .stage-scroll .fan-right { animation-name: fan-right; }
+    .stage-scroll .bar {
+      animation-name: grow;
+      transform-origin: left;
+    }
+    [dir='rtl'] .stage-scroll .bar { transform-origin: right; }
+    /* Drawn facing left, so they always drive in from the right. */
+    .stage-scroll .drive {
+      animation-name: drive;
+      animation-range: entry calc(var(--i) * 12%) cover calc(38% + var(--i) * 5%);
+    }
+    .stage-scroll .rise:nth-child(2) { animation-range-end: cover 47%; }
+    .stage-scroll .rise:nth-child(3) { animation-range-end: cover 52%; }
+    .stage-scroll .rise:nth-child(4) { animation-range-end: cover 57%; }
+  }
+
+  /* 5. Pointer: screens spread or lift. Uses transform, which the scroll effects leave alone. */
+  .card :is(.card-media, .fan-left, .fan-middle, .fan-right) {
+    transition: transform 420ms var(--ease);
+  }
+  .card:is(:hover, :focus-visible) .card-media { transform: translateY(-8px); }
+  .card:is(:hover, :focus-visible) .fan-middle { transform: translateY(-10px) scale(1.03); }
+  .card:is(:hover, :focus-visible) .fan-left { transform: translateX(-7%) rotate(-3deg); }
+  .card:is(:hover, :focus-visible) .fan-right { transform: translateX(7%) rotate(3deg); }
+
+  .btn {
+    transition: background-color 160ms ease-out, border-color 160ms ease-out, scale 160ms ease-out;
+  }
+  .btn:active { scale: 0.97; }
+  .btn svg { transition: translate 200ms var(--ease); }
+  .btn:hover svg { translate: 0 2px; }
+}
+
+@keyframes word-in {
+  from { opacity: 0; translate: 0 0.45em; }
+}
+@keyframes sweep {
+  0% { --split: 100; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  55% { --split: 6; animation-timing-function: cubic-bezier(0.34, 1.3, 0.64, 1); }
+  100% { --split: 50; }
+}
+@keyframes rise {
+  from { translate: 0 72px; }
+}
+@keyframes lift {
+  from { translate: 0 56px; scale: 0.94; rotate: x 14deg; }
+}
+@keyframes fan-left {
+  from { translate: 72% 9%; rotate: 0deg; }
+}
+@keyframes fan-right {
+  from { translate: -72% 9%; rotate: 0deg; }
+}
+@keyframes drive {
+  from { translate: 130vw 0; }
+}
+@keyframes grow {
+  from { scale: 0 1; }
 }
 
 @media print {

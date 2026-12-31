@@ -18,7 +18,7 @@ function Header() {
   const other = lang === 'en' ? 'ar' : 'en';
   const item = 'inline-flex min-h-11 items-center hover:text-accent';
   return (
-    <header className="z-30 border-b border-line bg-white md:sticky md:top-0">
+    <header className="site-header z-30 border-b border-line bg-white md:sticky md:top-0">
       <div className="wrap flex flex-wrap items-center gap-x-4 max-[22.5rem]:gap-x-1.5 sm:gap-x-6 md:h-18 md:flex-nowrap">
         <a href={link()} className="me-auto inline-flex min-h-14 items-center font-semibold max-sm:text-base max-[22.5rem]:text-sm sm:text-lg">
           {t(PROFILE.name)}

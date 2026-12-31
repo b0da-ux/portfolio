@@ -100,7 +100,7 @@ Slabs 20px, product windows 12px, controls 10px. Phone screens get a thin dark f
 ## Components
 
 - **Comparison** (`DirectionCompare`): one screen in English and Arabic, with a segmented control and a draggable divider. The signature of the site. Used on the home page and in the Bench redesign case.
-- **Project card**: the whole card is one link. On hover the screen rises 8px and the title is underlined.
+- **Project card**: the whole card is one link. On hover the screen lifts (phones spread apart) and the title is underlined.
 - **Stage by audience**: business screens stand straight, consumer phones tilt a little. This is the visual half of the tone rule.
 - **Rail**: a row of phones that scrolls sideways on small screens and can be focused with the keyboard.
 - **Contact**: closes every page with the email, the CV, a copy button and social links.
@@ -117,6 +117,6 @@ Don't:
 
 - Add labels above headings, section numbers, badges or decorative icons.
 - Use gradients on text, glass effects, glows or animated backgrounds.
-- Fade sections in on scroll.
+- Fade text in on scroll. Motion belongs to the project screens (see `.agents/rules/motion.md`).
 - Add a dark mode toggle, a custom cursor or an intro.
 - Put essential information only inside an image.

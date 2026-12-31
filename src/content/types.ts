@@ -17,6 +17,7 @@ export type Media =
   | { kind: 'phones'; shots: Shot[] }
   | { kind: 'store'; shots: Shot[] }
   | { kind: 'cards'; shots: Shot[] }
+  | { kind: 'rides'; items: { src: string; name: Bi; price: number }[] }
   | { kind: 'survey'; note: Bi; items: { value: number; label: Bi }[] };
 
 export interface Section {

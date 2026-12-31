@@ -1,3 +1,4 @@
+import { Fragment, type CSSProperties } from 'react';
 import { useSite } from '../App';
 import { DirectionCompare } from '../components/DirectionCompare';
 import { CvLink } from '../components/Layout';
@@ -44,7 +45,13 @@ export function Home() {
     <>
       <section className="wrap grid grid-cols-1 items-center gap-x-12 gap-y-9 pt-8 lg:grid-cols-[5fr_7fr] lg:pt-16">
         <div>
-          <h1 className="text-[29px] sm:text-[44px] lg:text-[46px]">{t(hero.title)}</h1>
+          <h1 className="text-[29px] sm:text-[44px] lg:text-[46px]">
+            {t(hero.title).split(' ').map((word, i) => (
+              <Fragment key={i}>
+                <span className="word" style={{ '--i': i } as CSSProperties}>{word}</span>{' '}
+              </Fragment>
+            ))}
+          </h1>
           <p className="mt-5 max-w-[56ch] text-muted">{t(hero.body)}</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <a href="#work" className="btn btn-primary">{t(hero.seeWork)}</a>

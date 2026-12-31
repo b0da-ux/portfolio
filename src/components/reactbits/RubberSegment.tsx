@@ -1,5 +1,5 @@
 // React Bits, RubberSegment (https://reactbits.dev). MIT + Commons Clause: for use in this site, not for redistribution.
-// Local changes: stronger focus ring, no letter-spacing (it breaks Arabic).
+// Local changes: stronger focus ring, no letter-spacing (it breaks Arabic), no flash before hydration.
 
 import React, { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { animate, motion, useMotionValue, useReducedMotion, useTransform, type MotionValue } from 'motion/react';
@@ -123,7 +123,7 @@ const RubberSegment: React.FC<RubberSegmentProps> = ({
 
   const edgeL = useMotionValue(0);
   const edgeR = useMotionValue(0);
-  const innerW = useMotionValue(0);
+  const innerW = useMotionValue(9999); // keeps the thumb hidden until it is measured
   const thumbRadius = Math.max(0, radius - inset);
   const clipPath = useTransform(
     () => `inset(0 ${Math.max(0, innerW.get() - edgeR.get())}px 0 ${Math.max(0, edgeL.get())}px round ${thumbRadius}px)`

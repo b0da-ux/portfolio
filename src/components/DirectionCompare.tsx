@@ -12,6 +12,8 @@ export function DirectionCompare({ eager = false }: { eager?: boolean }) {
   const copy = COPY.direction;
   const [split, setSplit] = useState(SPLIT.both);
   const [dragging, setDragging] = useState(false);
+  // On the home page the divider sweeps across once, so visitors see both screens and that it moves.
+  const [intro, setIntro] = useState(eager);
   const mode = split >= 98 ? 'en' : split <= 2 ? 'ar' : 'both';
   const loading = eager ? 'eager' : 'lazy';
 
@@ -23,6 +25,8 @@ export function DirectionCompare({ eager = false }: { eager?: boolean }) {
         className="compare shot-window relative overflow-hidden"
         style={{ '--split': split } as CSSProperties}
         data-dragging={dragging || undefined}
+        data-intro={intro || undefined}
+        onAnimationEnd={() => setIntro(false)}
       >
         <img src={asset('work/bench-redesign/home-en.webp')} width={1176} height={712} alt={t(copy.altEn)} loading={loading} className="block h-auto w-full" />
         <img src={asset('work/bench-redesign/home-ar.webp')} width={1188} height={719} alt={t(copy.altAr)} loading={loading} className="compare-ar absolute inset-0 h-full w-full" />
@@ -32,8 +36,14 @@ export function DirectionCompare({ eager = false }: { eager?: boolean }) {
           max={100}
           value={split}
           aria-label={t(copy.slider)}
-          onChange={(e) => setSplit(Number(e.target.value))}
-          onPointerDown={() => setDragging(true)}
+          onChange={(e) => {
+            setIntro(false);
+            setSplit(Number(e.target.value));
+          }}
+          onPointerDown={() => {
+            setIntro(false);
+            setDragging(true);
+          }}
           onPointerUp={() => setDragging(false)}
           onPointerCancel={() => setDragging(false)}
           className="absolute inset-0 z-10 m-0 h-full w-full cursor-ew-resize touch-pan-y opacity-0"
@@ -54,7 +64,10 @@ export function DirectionCompare({ eager = false }: { eager?: boolean }) {
             { value: 'ar', label: <span lang="ar">العربية</span> },
           ]}
           value={mode}
-          onChange={(value) => setSplit(SPLIT[value as keyof typeof SPLIT])}
+          onChange={(value) => {
+            setIntro(false);
+            setSplit(SPLIT[value as keyof typeof SPLIT]);
+          }}
           trackColor="#e4e9f2"
           thumbColor="#1d4ed8"
           textColor="#131a2e"
